@@ -850,6 +850,7 @@ GameObject:
   - component: {fileID: 139592471}
   - component: {fileID: 139592470}
   - component: {fileID: 139592472}
+  - component: {fileID: 139592473}
   m_Layer: 0
   m_Name: Ponter_0
   m_TagString: Untagged
@@ -988,6 +989,24 @@ MonoBehaviour:
   sr: {fileID: 0}
   offset: 0
   isStatic: 0
+--- !u!114 &139592473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139592467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7592689a4a8937646ac9e6b4076eb30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  hasMagic: 1
+  stats: 23002300
+  dmg: 0
+  stop: 0
+  enemyName: Ponter
+  dmgCalculated: 0
 --- !u!1001 &148722605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2516,9 +2535,9 @@ MonoBehaviour:
   blossomDarkness: 0
   disableTrees: 0
   lavaEntryCutscenePlayed: 0
-  ahorgis_state: 0
+  ahorgis_state: 23
   killedGaren: 0
-  raggenfall_state: 14
+  raggenfall_state: 0
   VolsenFell: 0
   deserter_state: 0
   hellsGarden_state: 0

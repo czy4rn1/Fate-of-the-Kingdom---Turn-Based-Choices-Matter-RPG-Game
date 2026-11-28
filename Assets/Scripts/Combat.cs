@@ -149,22 +149,23 @@ public class Combat : MonoBehaviour
     IEnumerator AttackEnemy(short dmg, int pos)
     {
         hp[pos+1] -= dmg;
-        Color ogEnemyColor = enemies[pos].GetComponent<SpriteRenderer>().color;
-        enemies[pos].GetComponent<SpriteRenderer>().color = dmgColor;
+        Color ogEnemyColor = new Color(0,0,0);
+        if (enemies[pos].GetComponent<SpriteRenderer>() != null) ogEnemyColor = enemies[pos].GetComponent<SpriteRenderer>().color;
+        if (enemies[pos].GetComponent<SpriteRenderer>() != null) enemies[pos].GetComponent<SpriteRenderer>().color = dmgColor;
         if (hp[pos+1] <= 0) {
             Enemy dead = enemies[pos];
             enemies[pos] = null;
             if (dead.enemyName != "Garen" && dead.enemyName != "Forgan" && dead.enemyName != "Kilmor" &&
-            dead.enemyName != "Magnus") Destroy(dead.gameObject);
+            dead.enemyName != "Magnus" && dead.enemyName != "Ahorgis King") Destroy(dead.gameObject);
             else
             {
-                dead.GetComponent<SpriteRenderer>().color = ogEnemyColor;
+                if (enemies[pos] != null) if (enemies[pos].GetComponent<SpriteRenderer>() != null) dead.GetComponent<SpriteRenderer>().color = ogEnemyColor;
             }
             TargetEnemy(false);
             ChangeCursorPos();
         }
         yield return StartCoroutine(waitTimer.Wait(1f));
-        if (enemies[pos] != null) enemies[pos].GetComponent<SpriteRenderer>().color = ogEnemyColor;
+        if (enemies[pos] != null) if (enemies[pos].GetComponent<SpriteRenderer>() != null) enemies[pos].GetComponent<SpriteRenderer>().color = ogEnemyColor;
 
 
     }
@@ -404,7 +405,7 @@ public class Combat : MonoBehaviour
         {
             case 1:
             enemies[0].transform.position = new Vector2(location[0] - 4f, location[1]+0.8f);
-            if (enemies[0].enemyName == "Magnus") enemies[0].transform.position = new Vector2(location[0] - 4f, location[1]-1f);
+            if (enemies[0].enemyName == "Magnus" || enemies[0].enemyName == "Ahorgis King") enemies[0].transform.position = new Vector2(location[0] - 4f, location[1]-1f);
                 break;
             case 2:
             enemies[0].transform.position = new Vector2(location[0]-4f, location[1] + 0.4f);

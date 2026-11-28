@@ -23,6 +23,8 @@ public class AhorgisKing : MonoBehaviour
     public BlackoutManager blackoutManager;
     public CameraController cameraController;
     public GameObject FloodTerrain;
+    public Combat combat;
+    public Enemy enemy;
 
     void Start()
     {
@@ -135,7 +137,18 @@ public class AhorgisKing : MonoBehaviour
         if (x) yield return StartCoroutine(EndInteraction());
         else
         {
-            /// boss fight
+            Vector2 ogPos = transform.position;
+            combat.enemies[0] = enemy;
+            combat.disableEscape = true;
+            StartCoroutine(combat.StartBattle());
+            while(!initInteraction.player.isControllable) yield return null;
+            initInteraction.player.isControllable = false;
+            initInteraction.player.GetComponent<SpriteRenderer>().flipX = false;
+            transform.position = ogPos;
+            tridentFire.SetActive(false);
+            yield return StartCoroutine(dialoguePlayer.PlayDialogue(strSucess));
+            trident.gameObject.SetActive(false);
+            yield return StartCoroutine(EndInteraction());
         }
         tridentFire.SetActive(false);
     }
