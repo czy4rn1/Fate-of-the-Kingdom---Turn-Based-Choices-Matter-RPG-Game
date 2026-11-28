@@ -24,6 +24,7 @@ public class Portal : MonoBehaviour
                 c.a = 1f;
                 visible = true;
                 curVisible = true;
+                curAlpha = 1f;
             }
             else c.a = 0f;
             spriteRenderer.color = c;

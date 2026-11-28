@@ -123,7 +123,9 @@ public class WorldState : MonoBehaviour
         ChoiceMade = 20,
         Trident = 21,
         Posessed = 22,
-        Flood = 23
+        Flood = 23,
+        PonterDead = 24,
+        PlayerDead = 25
     }
     public byte ahorgis_state = (byte)Ahorgis.NotStarted;
 

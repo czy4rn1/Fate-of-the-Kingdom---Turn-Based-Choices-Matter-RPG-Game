@@ -319,13 +319,40 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6102261}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
 --- !u!4 &6102259 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
   m_PrefabInstance: {fileID: 6102258}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6102260 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2253911629886400664, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+  m_PrefabInstance: {fileID: 6102258}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6102261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b43d0f620b21af46a425341e7b2f29a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  visible: 0
+  curAlpha: 0
+  spriteRenderer: {fileID: 0}
+  tilemap: {fileID: 0}
+  showSpeed: 0.01
+  tilemapType: 0
+  startVisible: 1
 --- !u!1 &16600948
 GameObject:
   m_ObjectHideFlags: 0
@@ -961,6 +988,123 @@ MonoBehaviour:
   sr: {fileID: 0}
   offset: 0
   isStatic: 0
+--- !u!1001 &148722605
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 527443147}
+    m_Modifications:
+    - target: {fileID: -2253911629886400664, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_Name
+      value: trident
+      objectReference: {fileID: 0}
+    - target: {fileID: -2253911629886400664, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1465609153
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1737099980}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 148722609}
+  m_SourcePrefab: {fileID: -8435245712485981826, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+--- !u!212 &148722606 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3626916397498700004, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+  m_PrefabInstance: {fileID: 148722605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &148722607 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2253911629886400664, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+  m_PrefabInstance: {fileID: 148722605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &148722608 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: e6daab8069990a148b29382c34f0a6df, type: 3}
+  m_PrefabInstance: {fileID: 148722605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &148722609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148722607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b43d0f620b21af46a425341e7b2f29a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  visible: 0
+  curAlpha: 0
+  spriteRenderer: {fileID: 0}
+  tilemap: {fileID: 0}
+  showSpeed: 0.01
+  tilemapType: 0
+  startVisible: 0
 --- !u!1001 &149661029
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2228,14 +2372,14 @@ MonoBehaviour:
   escapedThroughCave: 0
   jewelBladeObtained: 0
   castleFire: 0
-  playerPosessed: 0
-  ponterCaptured: 0
+  playerPosessed: 1
+  ponterCaptured: 1
   posessedColor: {r: 0, g: 0, b: 0, a: 0}
   dungeon_state: 31
-  forest_state: 12
+  forest_state: 10
   fisher_state: 21
   venardIntro: 0
-  venardRemorse: 0
+  venardRemorse: 1
   venardEncounterEnded: 0
   ponter_state: 0
   askSellerAboutJewelBlade: 0
@@ -2258,9 +2402,9 @@ MonoBehaviour:
   blossomDarkness: 0
   disableTrees: 0
   lavaEntryCutscenePlayed: 0
-  ahorgis_state: 0
+  ahorgis_state: 22
   killedGaren: 0
-  raggenfall_state: 14
+  raggenfall_state: 0
   VolsenFell: 0
   deserter_state: 0
   hellsGarden_state: 0
@@ -3633,6 +3777,69 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b26b7dd359a3b9d4e98b937d445a9e65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  dialoguePlayer: {fileID: 2058258601}
+  combat: {fileID: 460468683}
+  player: {fileID: 1178238032}
+  playerPortal: {fileID: 1178238038}
+  playerShadow: {fileID: 6102261}
+  ponter: {fileID: 139592470}
+  magnus: {fileID: 751190706}
+  cameraShake: {fileID: 751190705}
+  blackoutManager: {fileID: 1772730556}
+  flashScreen: {fileID: 378471390}
+  magnusGlassBox: {fileID: 1146332963}
+  posessedPre:
+  - 'Magnus: You''re a demon, are you not?'
+  - '!<NAME>!: I''ve become an extension of the king of Ahorgis. I am his vessel.'
+  - 'Magnus: How admirable... Giving yourself away for a chance to destroy me...'
+  - 'Magnus: I apologize for the disappointment... But that won''t help you one bit!
+    Get ready to die!'
+  posessedPost:
+  - 'Magnus: You are strong... I have to give you that, brother...'
+  - 'Magnus: But you''re not strong enough to kill me! I''m invincible!'
+  - '!<NAME>!: Perhaps that''s the case. But we can imprison you. You''re too weak
+    to resist right now.'
+  - '!<NAME>!: I''m sure the king will gladly take your offering...'
+  - 'Magnus: What do you mean?'
+  - '!<NAME>!: This castle... It will make a fine addition to the king''s empire.'
+  - '!<NAME>!: Now let''s put you where you belong. In Ahorgis prison!'
+  - 'Magnus: Stop!'
+  - '!<NAME>!: Finally. The mission is over.'
+  preFight:
+  - '!<NAME>!: It''s over, Magnus! We have the power of the Sea on our side!'
+  - 'Magnus: What? You''ve been to Ahorgis? But... how?'
+  - 'Ponter: You underestimate what we''re capable of, demon! '
+  - '!<NAME>!: Any last words?!'
+  - 'Magnus: Vanquish!'
+  preFightFlood:
+  - '!<NAME>!: Have you ever been to Ahorgis?'
+  - '!<NAME>!: You probably didn''t think it''s possible for as humans to get there.'
+  - '!<NAME>!: But so you know - we''ve obtained the power to vanquish you.'
+  - 'Magnus: The ultimate sacrifice. So it was you that gave Volsen away.'
+  - 'Magnus: I liked that place. However it was worthless. Inhabited only by my enemies.'
+  - 'Magnus: Get ready to die, filth!'
+  postFight:
+  - 'Ponter: He''s down, !<NAME>!!'
+  - 'Ponter: Use the Trident now!'
+  - '!<NAME>!: Vanquish, demon!'
+  postFightFlood:
+  - 'Ponter: He''s down, !<NAME>!!'
+  - 'Ponter: Use that accursed power! Don''t let our sacrifice go to waste!'
+  - '!<NAME>!: Vanquish, demon!'
+  - '!<NAME>!: It''s finally done.'
+  - 'Ponter: You know...'
+  - 'Ponter: I had some time to think about what you''ve done.'
+  - 'Ponter: I told you that if that power didn''t work, I would strike you down.'
+  - 'Ponter: I''ve changed my mind. The crime you''ve commited makes you no different
+    than Magnus.'
+  - 'Ponter: I can''t let you walk away from here alive!'
+  - 'Ponter: You have to be punished for your crime!'
+  ponterFight: []
+  trident: {fileID: 148722606}
+  tridentShadow: {fileID: 1737099982}
+  magnusThrone: {fileID: 953414588}
+  vanquishColor: {r: 1, g: 0, b: 0.8862745, a: 1}
+  playerDeadColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!4 &527443147
 Transform:
   m_ObjectHideFlags: 0
@@ -3645,7 +3852,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 148722608}
   m_Father: {fileID: 715974060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &531516738
@@ -12001,6 +12209,7 @@ GameObject:
   - component: {fileID: 1178238030}
   - component: {fileID: 1178238029}
   - component: {fileID: 1178238028}
+  - component: {fileID: 1178238038}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -12316,6 +12525,25 @@ Transform:
   - {fileID: 316494503}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1178238038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1178238027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b43d0f620b21af46a425341e7b2f29a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  visible: 0
+  curAlpha: 0
+  spriteRenderer: {fileID: 0}
+  tilemap: {fileID: 0}
+  showSpeed: 0.01
+  tilemapType: 0
+  startVisible: 1
 --- !u!1 &1187244704
 GameObject:
   m_ObjectHideFlags: 0
@@ -13442,7 +13670,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!223 &1359490959
 Canvas:
   m_ObjectHideFlags: 0
@@ -15955,6 +16183,115 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1686978596}
   m_CullTransparentMesh: 1
+--- !u!1001 &1737099979
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 148722608}
+    m_Modifications:
+    - target: {fileID: -2253911629886400664, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_Name
+      value: playershadow
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_SortingOrder
+      value: 205
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1072056499
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.143
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1737099982}
+  m_SourcePrefab: {fileID: -8435245712485981826, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+--- !u!4 &1737099980 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+  m_PrefabInstance: {fileID: 1737099979}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1737099981 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2253911629886400664, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+  m_PrefabInstance: {fileID: 1737099979}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1737099982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737099981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b43d0f620b21af46a425341e7b2f29a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  visible: 0
+  curAlpha: 0
+  spriteRenderer: {fileID: 0}
+  tilemap: {fileID: 0}
+  showSpeed: 0.01
+  tilemapType: 0
+  startVisible: 0
 --- !u!1 &1737726264
 GameObject:
   m_ObjectHideFlags: 0

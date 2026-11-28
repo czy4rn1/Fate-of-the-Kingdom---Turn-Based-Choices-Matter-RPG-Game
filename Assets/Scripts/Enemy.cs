@@ -28,20 +28,20 @@ public class Enemy : MonoBehaviour
                     dice = UnityEngine.Random.Range(1, 101);
                     if (dice <= 50) {
                         dmg = (short)Math.Round(stats[1]*standardMul);
-                        divider = (100.0f - PlayerData.Instance.intelligence)/100.0f;
+                        divider = (100.0f - Math.Clamp((int)PlayerData.Instance.intelligence, 0, 50))/100.0f;
                         Debug.Log($"{divider}");
                         dmg = (short)Math.Round((float)(dmg*divider));
                     }
                     else {
                         dmg = (short)Math.Round(stats[0]*standardMul);
-                        divider = (100.0f - PlayerData.Instance.strength)/100.0f;
+                        divider = (100.0f - Math.Clamp((int)PlayerData.Instance.strength, 0, 50))/100.0f;
                         Debug.Log($"{divider}");
                         dmg = (short)Math.Round((float)(dmg*divider));
                     }
                 }
                 else {
                     dmg = (short)Math.Round(stats[0]*standardMul);
-                    divider = (100.0f - PlayerData.Instance.strength)/100.0f;
+                    divider = (100.0f - Math.Clamp((int)PlayerData.Instance.strength, 0, 50))/100.0f;
                     Debug.Log($"{divider}");
                     dmg = (short)Math.Round((float)(dmg*divider));
                 }
@@ -53,9 +53,11 @@ public class Enemy : MonoBehaviour
                     dice = UnityEngine.Random.Range(1, 101);
                     if (dice <= 50) dmg = (short)Math.Round(stats[1]*superMul);
                     else dmg = (short)Math.Round(stats[0]*superMul);
+                    dmg = (short)Math.Clamp((int)dmg, 0, 50);
                 }
                 else {
                     dmg = (short)Math.Round(stats[0]*superMul);
+                    dmg = (short)Math.Clamp((int)dmg, 0, 50);
                 }
             }
             else if (dice > 80 && dice <= 97) dmg = 0;
