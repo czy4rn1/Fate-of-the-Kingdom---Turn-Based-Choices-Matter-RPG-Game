@@ -159,7 +159,7 @@ public class Combat : MonoBehaviour
             dead.enemyName != "Magnus" && dead.enemyName != "Ahorgis King") Destroy(dead.gameObject);
             else
             {
-                if (enemies[pos] != null) if (enemies[pos].GetComponent<SpriteRenderer>() != null) dead.GetComponent<SpriteRenderer>().color = ogEnemyColor;
+                if (dead.GetComponent<SpriteRenderer>() != null) dead.GetComponent<SpriteRenderer>().color = ogEnemyColor;
             }
             TargetEnemy(false);
             ChangeCursorPos();
@@ -575,14 +575,14 @@ public class Combat : MonoBehaviour
             {
                 dmg = (short)Math.Clamp(PlayerData.Instance.strength + bonusAttack, 0, 100);
                 Debug.Log($"{dmg}");
-                float divider = (100.0f - enemies[enemy].stats[0])/100.0f;
+                float divider = (100.0f - Math.Clamp((int)enemies[enemy].stats[0], 0, 50))/100.0f;
                 Debug.Log($"{divider}");
                 dmg = (short)Math.Round((float)(dmg*divider));
                 Debug.Log($"{dmg}");
             }
             else if (dice > 75 && dice <= 80)
             {
-                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.strength+bonusAttack)*1.5f), 0, 30);
+                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.strength+bonusAttack)*1.5f), 0, 50);
             }
             else if (dice > 80 && dice <= 97) dmg = 0;
             else dmg = 255;
@@ -591,19 +591,19 @@ public class Combat : MonoBehaviour
         {
             if (spell == 0)
             {
-                dmg = (short)Math.Clamp(PlayerData.Instance.intelligence + bonusMagic, 0, 30);
+                dmg = (short)Math.Clamp(PlayerData.Instance.intelligence + bonusMagic, 0, 50);
             }
             else if (spell == 1)
             {
-                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.intelligence+bonusMagic)*1.2f), 0, 30);
+                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.intelligence+bonusMagic)*1.2f), 0, 50);
             }
             else if (spell == 2)
             {
-                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.intelligence+bonusMagic)*1.4f), 0, 30);
+                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.intelligence+bonusMagic)*1.4f), 0, 50);
             }
             else if (spell == 3)
             {
-                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.intelligence+bonusMagic)*1.6f), 0, 30);
+                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.intelligence+bonusMagic)*1.6f), 0, 50);
             }
             else dmg = 0;           
         }

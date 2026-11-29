@@ -2509,12 +2509,12 @@ MonoBehaviour:
   ponterCaptured: 0
   posessedColor: {r: 0, g: 0, b: 0, a: 0}
   dungeon_state: 31
-  forest_state: 10
+  forest_state: 12
   fisher_state: 21
   venardIntro: 0
   venardRemorse: 1
   venardEncounterEnded: 0
-  ponter_state: 0
+  ponter_state: 44
   askSellerAboutJewelBlade: 0
   learnedAboutHellsGarden: 0
   fireFixing: 0
@@ -2532,10 +2532,10 @@ MonoBehaviour:
   gardenerStandard: 0
   appleCutscenePlayed: 0
   appleTaken: 0
-  blossomDarkness: 0
+  blossomDarkness: 1
   disableTrees: 0
   lavaEntryCutscenePlayed: 0
-  ahorgis_state: 23
+  ahorgis_state: 0
   killedGaren: 0
   raggenfall_state: 0
   VolsenFell: 0
@@ -2547,7 +2547,7 @@ MonoBehaviour:
   kidIntro: 0
   forganDead: 0
   endingReached: 0
-  fisherSonSaved: 0
+  fisherSonSaved: 1
 --- !u!4 &387248640
 Transform:
   m_ObjectHideFlags: 0
@@ -15583,7 +15583,7 @@ MonoBehaviour:
     universe.'
   - 'Gardener: And it''s all thanks to you.'
   - '!<NAME>!: Magnus said your name was... Lu?'
-  - 'Lu: It was just an abbrevation. My name is... '
+  - 'Lu: It was just an abbreviation. My name is... '
   - Lucifer
   - '!<NAME>!: What do you want me do to now, master?'
   - 'Lucifer: Your new goal is to build an army. A great army that you will lead.'

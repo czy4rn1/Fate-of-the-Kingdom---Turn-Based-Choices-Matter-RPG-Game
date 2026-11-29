@@ -89,6 +89,9 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/EndingPart1.unity
     m_guid: b183eb27b2bcfc84d90c352074cc0a7b
+  - m_enabled: 1
+    m_path: Assets/Scenes/EndingPart3.unity
+    m_guid: 2b0fb601ac15ffc44896e299a6a9a80a
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
