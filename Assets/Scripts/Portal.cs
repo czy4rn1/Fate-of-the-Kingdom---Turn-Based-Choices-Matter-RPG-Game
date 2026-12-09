@@ -15,7 +15,7 @@ public class Portal : MonoBehaviour
     public bool tilemapType = false;
     public bool startVisible;
 
-    void Start()
+    void Awake()
     {
         if (!tilemapType && spriteRenderer == null) {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -26,7 +26,12 @@ public class Portal : MonoBehaviour
                 curVisible = true;
                 curAlpha = 1f;
             }
-            else c.a = 0f;
+            else {
+                c.a = 0f;
+                visible = false;
+                curVisible = false;
+                curAlpha = 0f;
+            }
             spriteRenderer.color = c;
         }
         else if (tilemapType && tilemap == null)
@@ -37,9 +42,16 @@ public class Portal : MonoBehaviour
                 c.a = 1f;
                 visible = true;
                 curVisible = true;
+                curAlpha = 1f;
             }
-            else c.a = 0f;
+            else {
+                c.a = 0f;
+                visible = false;
+                curVisible = false;
+                curAlpha = 0f;
+            }
             tilemap.color = c;
+            
         }
     }
     void Update()
@@ -54,7 +66,34 @@ public class Portal : MonoBehaviour
 
     void OnEnable()
     {
+        Reset();
+        curVisible = false;
         visible = true;
+    }
+
+    void OnDisable()
+    {
+        Reset();
+        visible = false;
+        curVisible = false;
+    }
+
+    void Reset()
+    {
+        Color color;
+        if (!tilemapType && spriteRenderer != null)
+        {
+            color = spriteRenderer.color;
+            color.a = 0f;
+            spriteRenderer.color = color;
+        }
+        else if (tilemapType && tilemap != null)
+        {
+            color = tilemap.color;
+            color.a = 0f;
+            tilemap.color = color;
+        }
+        curAlpha = 0f;
     }
  
 

@@ -19,6 +19,8 @@ public class InitInteraction : MonoBehaviour
         if (!playerDetection.isPlayerNearby) return false;
         if (!Input.GetKeyDown(KeyCode.F)) return false;
         player.isControllable = false;
+        player.StopMoving();
+        player.characterAnimation.isRunning = false;
         interactionActive = true;
         return true;
 

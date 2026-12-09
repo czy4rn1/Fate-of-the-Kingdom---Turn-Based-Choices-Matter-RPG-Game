@@ -405,6 +405,7 @@ public class Combat : MonoBehaviour
         {
             case 1:
             enemies[0].transform.position = new Vector2(location[0] - 4f, location[1]+0.8f);
+            if (enemies[0].enemyName == "Goblin") enemies[0].transform.position = new Vector2(location[0] - 4f, location[1]-0.27f);
             if (enemies[0].enemyName == "Magnus" || enemies[0].enemyName == "Ahorgis King") enemies[0].transform.position = new Vector2(location[0] - 4f, location[1]-1f);
                 break;
             case 2:

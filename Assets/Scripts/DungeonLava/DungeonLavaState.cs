@@ -20,6 +20,7 @@ public class DungeonLavaState : MonoBehaviour
             cameraController.transform.position = new Vector3(45.14f, -1.01f, -10f);
             ponter.SetActive(false);
             kilmor.transform.position = new Vector2(13.38f, -18.96f);
+            cameraController.followPlayer = true;
         }
         else
         {
@@ -34,6 +35,7 @@ public class DungeonLavaState : MonoBehaviour
                 ponter.SetActive(false);
                 player.transform.position = new Vector2(10.38f, -18.96f);
                 cameraController.transform.position = new Vector3(5.67f, -18.96f, -10f);
+                cameraController.followPlayer = true;
                 kilmor.transform.position = new Vector2(13.38f, -18.96f);
             }
         }
