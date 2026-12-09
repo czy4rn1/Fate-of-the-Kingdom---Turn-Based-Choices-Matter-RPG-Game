@@ -7,7 +7,7 @@ public class VolsenState : MonoBehaviour
     public Player player;
     public CameraController cameraController;
     public PlayableDirector guardLookingForWorkers;
-    public BoxCollider2D roadToRaggenfall;
+    public GameObject roadToRaggenfall;
     void Start()
     {
         if (WorldState.Instance.currentLevel == "Forest") {
@@ -34,7 +34,7 @@ public class VolsenState : MonoBehaviour
             guardLookingForWorkers.Play();
             WorldState.Instance.fireFixing = true;
         }
-        if (WorldState.Instance.ponter_state < (byte)WorldState.Ponter.Raggenfall) roadToRaggenfall.enabled = false;
+        if (WorldState.Instance.ponter_state != (byte)WorldState.Ponter.Raggenfall) Destroy(roadToRaggenfall);
         blackoutManager.currentCoroutine = StartCoroutine(blackoutManager.Fade(true));
     }
 

@@ -195,6 +195,11 @@ public class WorldState : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F7)) SaveSystem.Load();
+    }
+
     public void MarkChestOpen(string chest_id)
     {
         if(!openChests.Contains(chest_id)) openChests.Add(chest_id);

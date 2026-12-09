@@ -70,7 +70,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueMarker
   m_Time: 5.2
   text: 'Ponter: I would rather avoid that, unless you''re ready to willing to take
-    htem on.'
+    them on.'
   isItLast: 0
 --- !u!114 &-3837982007849868548
 MonoBehaviour:
@@ -506,7 +506,7 @@ MonoBehaviour:
   m_Name: Dialogue Marker
   m_EditorClassIdentifier: Assembly-CSharp::DialogueMarker
   m_Time: 5.1
-  text: '!<NAME>!: Maybe iit will lead us to it?'
+  text: '!<NAME>!: Maybe it will lead us to it?'
   isItLast: 0
 --- !u!114 &3165696056755363212
 MonoBehaviour:

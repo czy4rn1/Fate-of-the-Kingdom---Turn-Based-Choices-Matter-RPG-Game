@@ -9,7 +9,7 @@ public class DialogueManager : MonoBehaviour, INotificationReceiver
 {
     public RectTransform dialoguePanel;
     public RectTransform backgroundPanel;
-    public TextMeshProUGUI dialogueText;
+    public TMP_Text dialogueText;
     private float currentPanelScale = 0f;
     public float scaleFactor;
     WaitTimer waitTimer = new WaitTimer();
@@ -165,23 +165,34 @@ public class DialogueManager : MonoBehaviour, INotificationReceiver
 
     private IEnumerator TypeText(string text)
     {
+        int charsPerSecond;
+        int shown;
         int index = text.IndexOf(':');
         if (index != -1) {
             string talker = text[..index];
-            if (talker != currentTalker) dialogueText.text = "";
+            if (talker != currentTalker) shown = 0;
             else {
-                dialogueText.text = talker;
-                text = text[index..];
+                shown = talker.Length;
             }
             currentTalker = talker;
         }
-        else dialogueText.text = "";
-
-        for(int i=0; i<text.Length; i++)
+        else shown = 0;
+        float budget = shown;
+        dialogueText.text = text;
+        dialogueText.ForceMeshUpdate();
+        int total = text.Length;
+        while (shown < total)
         {
-            dialogueText.text += text[i];
-            if (!fastForward) yield return waitTimer.Wait(0.03f);
-            else yield return waitTimer.Wait(0.001f);
+            if (!fastForward) {
+            charsPerSecond = 33; 
+            }
+            else {
+                charsPerSecond = 500; 
+            }
+            budget += Time.unscaledDeltaTime*charsPerSecond;
+            shown = Mathf.Min(total, (int)budget);
+            dialogueText.maxVisibleCharacters = shown;
+            yield return null;
         }
         fastForward = false;
         isWaitingForPlayer = true;

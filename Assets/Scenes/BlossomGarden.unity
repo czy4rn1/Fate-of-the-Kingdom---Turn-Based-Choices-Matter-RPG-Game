@@ -4129,7 +4129,7 @@ MonoBehaviour:
   fireFixing: 0
   roadtorag_instructions: 1
   mayhem_state: 0
-  gardenEntrancePlayed: 1
+  gardenEntrancePlayed: 0
   gardenerSummoned: 0
   vaseMoved: 0
   treeGameEnded: 0

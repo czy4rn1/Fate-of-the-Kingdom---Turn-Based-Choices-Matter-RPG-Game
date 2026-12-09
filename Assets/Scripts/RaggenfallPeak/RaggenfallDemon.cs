@@ -132,7 +132,7 @@ public class RaggenfallDemon : MonoBehaviour
             seal.SetActive(true);
             sealMoving.Play();
             while (sealMoving.gameObject.activeInHierarchy) yield return null;
-            waitTimer.Wait(1f);
+            yield return StartCoroutine(waitTimer.Wait(1f));
             seal.SetActive(false);
             yield return StartCoroutine(dialoguePlayer.PlayDialogue(sacrificeDialogue[8..]));
             WorldState.Instance.raggenfall_state = (byte)WorldState.Raggenfall.Moon;

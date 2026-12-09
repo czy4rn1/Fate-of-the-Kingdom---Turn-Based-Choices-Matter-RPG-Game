@@ -20,6 +20,7 @@ public class BlackoutManager : MonoBehaviour
         if (startBlack) canvasGroup.alpha = 1f;
         else canvasGroup.alpha = 0f;
         curAlpha = canvasGroup.alpha;
+        transform.localScale = new Vector3(1.1f, 1.1f, 1f);
     }
 
     public IEnumerator Fade(bool fadeIn)
