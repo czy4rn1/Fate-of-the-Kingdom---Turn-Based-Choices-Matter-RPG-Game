@@ -1532,6 +1532,7 @@ MonoBehaviour:
   tilemap: {fileID: 0}
   showSpeed: 0.01
   tilemapType: 0
+  startVisible: 0
 --- !u!212 &308218754 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 3626916397498700004, guid: aeb16301e88758a46aaaf0d2fad1058f, type: 3}
@@ -1753,6 +1754,7 @@ MonoBehaviour:
   tilemap: {fileID: 0}
   showSpeed: 0.01
   tilemapType: 0
+  startVisible: 0
 --- !u!1 &388023559
 GameObject:
   m_ObjectHideFlags: 0
@@ -3017,12 +3019,56 @@ CompositeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_GeometryType: 0
+  m_GeometryType: 1
   m_GenerationType: 0
   m_EdgeRadius: 0
-  m_ColliderPaths: []
+  m_ColliderPaths:
+  - m_Collider: {fileID: 892137286}
+    m_ColliderPaths:
+    - - X: 90000000
+        Y: 50000000
+      - X: -100000000
+        Y: 50000000
+      - X: -100000000
+        Y: -110000000
+      - X: 90000000
+        Y: -110000000
+    - - X: -50000000
+        Y: -100000000
+      - X: -50000000
+        Y: 10000000
+      - X: -49062500
+        Y: 10000000
+      - X: -40000000
+        Y: 19062500
+      - X: -40000000
+        Y: 20000000
+      - X: 30000000
+        Y: 20000000
+      - X: 30000000
+        Y: 19062500
+      - X: 39062500
+        Y: 10000000
+      - X: 40000000
+        Y: 10000000
+      - X: 40000000
+        Y: -100000000
   m_CompositePaths:
-    m_Paths: []
+    m_Paths:
+    - - {x: 8.99997, y: -11}
+      - {x: 8.99997, y: 5}
+      - {x: -10, y: 4.999971}
+      - {x: -9.99997, y: -11}
+    - - {x: 4, y: -9.99997}
+      - {x: -5, y: -9.99997}
+      - {x: -4.9999704, y: 1}
+      - {x: -4.9062424, y: 1.0000076}
+      - {x: -4, y: 1.9062608}
+      - {x: -3.9999704, y: 2}
+      - {x: 3, y: 1.9999707}
+      - {x: 3.0000076, y: 1.9062424}
+      - {x: 3.9062607, y: 1}
+      - {x: 4, y: 0.9999706}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -3035,7 +3081,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 892137282}
-  m_BodyType: 0
+  m_BodyType: 2
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -3086,7 +3132,7 @@ TilemapCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_CompositeOperation: 0
+  m_CompositeOperation: 1
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_MaximumTileChangeCount: 1000
@@ -6879,6 +6925,7 @@ MonoBehaviour:
   tilemap: {fileID: 0}
   showSpeed: 0.01
   tilemapType: 0
+  startVisible: 0
 --- !u!212 &1501511314 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 3626916397498700004, guid: aeb16301e88758a46aaaf0d2fad1058f, type: 3}
@@ -9485,27 +9532,18 @@ MonoBehaviour:
   jewelBladeObtained: 0
   castleFire: 0
   playerPosessed: 0
+  ponterCaptured: 0
   posessedColor: {r: 0, g: 0, b: 0, a: 0}
   dungeon_state: 0
   forest_state: 0
-  fish_questStarted: 0
-  fish_questEnded: 0
-  fish_willHelp: 0
-  fish_killed: 0
+  fisher_state: 0
+  venardIntro: 0
   venardRemorse: 0
-  venardKilled: 0
   venardEncounterEnded: 0
-  ponterQuestStarted: 0
-  ponterQuestEnded: 0
-  ponterInfoObtained: 0
-  ponterInfoFromForgan: 0
+  ponter_state: 0
   askSellerAboutJewelBlade: 0
   learnedAboutHellsGarden: 0
   fireFixing: 0
-  raggenfall: 0
-  castle: 0
-  mayhemIsland: 0
-  blossomGarden: 0
   roadtorag_instructions: 1
   mayhem_state: 0
   gardenEntrancePlayed: 0
@@ -9522,12 +9560,20 @@ MonoBehaviour:
   appleTaken: 0
   blossomDarkness: 0
   disableTrees: 0
-  ponterCaptured: 0
   lavaEntryCutscenePlayed: 0
   ahorgis_state: 0
+  killedGaren: 0
   raggenfall_state: 0
   VolsenFell: 0
   deserter_state: 0
+  hellsGarden_state: 0
+  sparedGaren: 0
+  destroyedWall: 0
+  tookKid: 0
+  kidIntro: 0
+  forganDead: 0
+  endingReached: 0
+  fisherSonSaved: 0
 --- !u!4 &1966000553
 Transform:
   m_ObjectHideFlags: 0

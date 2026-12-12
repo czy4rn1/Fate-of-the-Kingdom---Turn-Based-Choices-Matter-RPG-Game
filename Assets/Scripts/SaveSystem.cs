@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -70,17 +71,26 @@ public class SaveSystem
     public static bool Load()
     {
         if (!exists) return false;
+        var sw = System.Diagnostics.Stopwatch.StartNew();
         try
         {
             var file = JsonUtility.FromJson<SaveDTO>(File.ReadAllText(filePath));
             if (file == null || file.worldDTO == null || file.playerDTO == null) return false;
-            Apply(file);
             string level = file.worldDTO.currentLevel;
             if (string.IsNullOrEmpty(level)) return false;
             if(!Application.CanStreamedLevelBeLoaded(level)) return false;
+            Apply(file);          
             SceneManager.LoadScene(level);
+            sw.Stop();
+            Debug.Log($"Load time: {sw.Elapsed.TotalMilliseconds:F1} ms");
             return true;
-        } catch { return false;}
+        } 
+        catch (Exception e)
+        { 
+            sw.Stop();
+            Debug.LogException(e);
+            return false;
+        }
     }
 
     static void Apply(SaveDTO save)

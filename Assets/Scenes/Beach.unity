@@ -2108,7 +2108,7 @@ CompositeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_GeometryType: 0
+  m_GeometryType: 1
   m_GenerationType: 0
   m_EdgeRadius: 0
   m_ColliderPaths:
@@ -32757,7 +32757,6 @@ MonoBehaviour:
   sceneName: DungeonEscape
   blackoutManager: {fileID: 2023099086}
   dontLoadOnTrigger: 0
-  timer: 3
 --- !u!61 &1276373444
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -34818,6 +34817,8 @@ MonoBehaviour:
   tookKid: 0
   kidIntro: 0
   forganDead: 0
+  endingReached: 0
+  fisherSonSaved: 0
 --- !u!4 &1526247682
 Transform:
   m_ObjectHideFlags: 0

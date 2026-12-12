@@ -35,7 +35,6 @@ public class Chest : MonoBehaviour
     IEnumerator OpenChest()
     {
         isOpen = true;
-        WorldState.Instance.MarkChestOpen(chest_id);
         spriteRenderer.sprite = openChestSprite;
         if (item != "NULL")
         {
@@ -46,19 +45,23 @@ public class Chest : MonoBehaviour
             }
             else if (item == "Money")
             {
-                yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {$"Found {money} of Money!"}, initInteraction.CloseInteraction));
                 PlayerData.Instance.money += money;
+                WorldState.Instance.MarkChestOpen(chest_id);
+                yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {$"Found {money} of Money!"}, initInteraction.CloseInteraction));
+                
             }
             else
             {
-                yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {$"Found x{amount} of {item}!"}, initInteraction.CloseInteraction));
                 PlayerData.Instance.AddItem(item, amount);
+                WorldState.Instance.MarkChestOpen(chest_id);
+                yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {$"Found x{amount} of {item}!"}, initInteraction.CloseInteraction));                
             }
         }
         else
         {
-            yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {$"Found {type}: {equipment}!"}, initInteraction.CloseInteraction));
             PlayerData.Instance.AddEquipment(equipment, type, stats);
+            WorldState.Instance.MarkChestOpen(chest_id);
+            yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {$"Found {type}: {equipment}!"}, initInteraction.CloseInteraction));           
         }
         initInteraction.EnableInteraction(false);
     }
@@ -67,6 +70,8 @@ public class Chest : MonoBehaviour
     {
         item = possibleItems[command];
         PlayerData.Instance.AddItem(item, amount);
+        WorldState.Instance.MarkChestOpen(chest_id);
+        initInteraction.EnableInteraction(false);
         StartCoroutine(informPlayer());
     }
 

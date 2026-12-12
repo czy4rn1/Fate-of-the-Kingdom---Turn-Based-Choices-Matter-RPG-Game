@@ -583,10 +583,9 @@ public class Combat : MonoBehaviour
             }
             else if (dice > 75 && dice <= 80)
             {
-                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.strength+bonusAttack)*1.5f), 0, 50);
+                dmg = (short)Math.Clamp((int)Math.Round((PlayerData.Instance.strength+bonusAttack)*1.5f), 0, 100);
             }
-            else if (dice > 80 && dice <= 97) dmg = 0;
-            else dmg = 255;
+            else dmg = 0;
         }
         else
         {

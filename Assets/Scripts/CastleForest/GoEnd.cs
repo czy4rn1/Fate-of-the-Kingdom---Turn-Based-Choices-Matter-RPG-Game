@@ -1,12 +1,11 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GoEnd : MonoBehaviour
 {
     InitInteraction initInteraction;
     public PlayDialogueLines dialoguePlayer;
-    public BlackoutManager blackoutManager;
+    public SceneLoader sceneLoader;
 
     void Start()
     {
@@ -37,8 +36,7 @@ public class GoEnd : MonoBehaviour
     }
     IEnumerator Begin()
     {
-        yield return blackoutManager.currentCoroutine = StartCoroutine(blackoutManager.Fade(false));
-        SceneManager.LoadScene("EndingPart1");
+        yield return StartCoroutine(sceneLoader.LoadArea());
     }
 
     

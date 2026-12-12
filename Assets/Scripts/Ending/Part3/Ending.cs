@@ -279,5 +279,6 @@ public class Ending : MonoBehaviour
         theEnd[2].SetActive(true);
         yield return StartCoroutine(waitTimer.Wait(10f));
         yield return blackoutManager.currentCoroutine = StartCoroutine(blackoutManager.Fade(false));
+        Application.Quit();
     }
 }

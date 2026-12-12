@@ -35,6 +35,6 @@ public class FallOfVolsen : MonoBehaviour
             grids[i].SetActive(false);
         }
         WorldState.Instance.VolsenFell = true;
-        SceneManager.LoadScene("Campfire");
+        SceneManager.LoadScene("Deserter");
     }
 }

@@ -16,41 +16,32 @@ public class Item
         string desc = "";
         if (count > 0)
         {
-            int curStat;
             if (itemName == "Stat Boost")
             {
-                curStat = Math.Clamp(PlayerData.Instance.dexterity + 5, 0, 255);
-                PlayerData.Instance.dexterity = (byte)curStat;
-                curStat = Math.Clamp(PlayerData.Instance.strength + 5, 0, 255);
-                PlayerData.Instance.strength = (byte)curStat;
-                curStat = Math.Clamp(PlayerData.Instance.intelligence + 5, 0, 255);
-                PlayerData.Instance.intelligence = (byte)curStat;
-                curStat = Math.Clamp(PlayerData.Instance.persuasion + 5, 0, 255);
-                PlayerData.Instance.persuasion = (byte)curStat;
+                PlayerData.Instance.dexterity += 5;
+                PlayerData.Instance.strength += 5;
+                PlayerData.Instance.intelligence += 5;
+                PlayerData.Instance.persuasion += 5;
                 desc = "Added 5 points to each stat!";
             }
             else if (itemName == "DEX Up")
             {
-                curStat = Math.Clamp(PlayerData.Instance.dexterity + 5, 0, 255);
-                PlayerData.Instance.dexterity = (byte)curStat;
+                PlayerData.Instance.dexterity += 5;
                 desc = "Added 5 points to Dexterity!";
             }
             else if (itemName == "STR Up")
             {
-                curStat = Math.Clamp(PlayerData.Instance.strength + 5, 0, 255);
-                PlayerData.Instance.strength = (byte)curStat;
+                PlayerData.Instance.strength += 5;
                 desc = "Added 5 points to Strength!";
             }
             else if (itemName == "INT Up")
             {
-                curStat = Math.Clamp(PlayerData.Instance.intelligence + 5, 0, 255);
-                PlayerData.Instance.intelligence = (byte)curStat;
+                PlayerData.Instance.intelligence += 5;
                 desc = "Added 5 points to Intelligence!";
             }
             else if (itemName == "PER Up")
             {
-                curStat = Math.Clamp(PlayerData.Instance.persuasion + 5, 0, 255);
-                PlayerData.Instance.persuasion = (byte)curStat;
+                PlayerData.Instance.persuasion += 5;
                 desc = "Added 5 points to Persuasion!";
             }
         }
