@@ -39,6 +39,8 @@ public class DialogueManager : MonoBehaviour, INotificationReceiver
 
     public bool cutsceneEnded = false;
     public bool lineConfirmed = false;
+
+    float lastPress = -10f;
     
     void Start()
     {
@@ -69,6 +71,10 @@ public class DialogueManager : MonoBehaviour, INotificationReceiver
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.F) && dialogueActive) {
+            float curPress = Time.unscaledTime;
+            bool deliberate = curPress - lastPress >= 0.3f;
+            lastPress = curPress;
+            if (!deliberate && commandsOpen) return;
             if (!isWaitingForPlayer && !fastForward) fastForward = true;
             else if(isWaitingForPlayer)
             {
