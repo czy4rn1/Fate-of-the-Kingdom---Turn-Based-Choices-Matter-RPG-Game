@@ -13,6 +13,7 @@ public class Lever : MonoBehaviour
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.SecretPathOpened) flipped = true;
     }
 
     void Update()

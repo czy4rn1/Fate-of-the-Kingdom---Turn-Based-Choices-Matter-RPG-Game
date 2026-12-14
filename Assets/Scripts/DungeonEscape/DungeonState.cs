@@ -9,6 +9,7 @@ public class DungeonState : MonoBehaviour
     public PlayableDirector openingCutscene;
     public DialogueManager dialogueManager;
     public GameObject menu;
+    public GameObject cover;
     void Start()
     {
         if (WorldState.Instance.currentLevel == "Beach" || WorldState.Instance.currentLevel == "DungeonKilmorChildren" || WorldState.Instance.currentLevel == "DungeonLava") {
@@ -42,6 +43,7 @@ public class DungeonState : MonoBehaviour
                 WorldState.Instance.dungeon_state = (byte)WorldState.Dungeon.IntroNotPlayed;
             }
         }
+        if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.SecretPathOpened) cover.SetActive(false);
         WorldState.Instance.currentLevel = "DungeonEscape";        
         blackoutManager.currentCoroutine = StartCoroutine(blackoutManager.Fade(true));
     }

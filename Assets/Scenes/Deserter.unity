@@ -1249,7 +1249,6 @@ GameObject:
   m_Component:
   - component: {fileID: 147812466}
   - component: {fileID: 147812469}
-  - component: {fileID: 147812468}
   m_Layer: 0
   m_Name: Left
   m_TagString: Untagged
@@ -1272,21 +1271,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 499875011}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &147812468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147812465}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d0b44081cf1bab4ebfb7f6dc2771e44, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
-  sceneName: RoadToRaggenfall
-  blackoutManager: {fileID: 1515575365}
-  dontLoadOnTrigger: 0
 --- !u!61 &147812469
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2519,6 +2503,7 @@ MonoBehaviour:
   tilemap: {fileID: 0}
   showSpeed: 0.01
   tilemapType: 0
+  startVisible: 0
 --- !u!1001 &230315590
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4254,6 +4239,7 @@ MonoBehaviour:
   tilemap: {fileID: 0}
   showSpeed: 0.01
   tilemapType: 0
+  startVisible: 0
 --- !u!1 &598973788 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2253911629886400664, guid: 4a44e23492d6a874991489287653210f, type: 3}
@@ -6754,6 +6740,7 @@ MonoBehaviour:
   tilemap: {fileID: 0}
   showSpeed: 0.01
   tilemapType: 0
+  startVisible: 0
 --- !u!4 &917185368 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
@@ -7175,6 +7162,7 @@ MonoBehaviour:
   openChestSprite: {fileID: 6236188448175338801, guid: a9f90a908b4cb04428bf8b568985a252, type: 3}
   item: Stat Up
   amount: 1
+  money: 0
   equipment: 
   type: Item
   stats: 000000000000
@@ -10615,6 +10603,7 @@ MonoBehaviour:
   tilemap: {fileID: 0}
   showSpeed: 0.01
   tilemapType: 0
+  startVisible: 0
 --- !u!1 &1412762198 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2253911629886400664, guid: 4a44e23492d6a874991489287653210f, type: 3}
@@ -11806,36 +11795,18 @@ MonoBehaviour:
   jewelBladeObtained: 1
   castleFire: 0
   playerPosessed: 0
+  ponterCaptured: 0
   posessedColor: {r: 0.10375927, g: 0.93207544, b: 0.8164167, a: 1}
-  kilmor_intro_ended: 0
-  kilmor_questStarted: 0
-  kilmor_questEnded: 0
-  secretPathOpened: 0
-  attackedKilmor: 0
-  ignoredKilmor: 0
-  savedChildren: 0
-  kilmor_dead: 0
-  redGemObtained: 0
-  golemsHaveGem: 0
-  golemEncounterEnded: 0
-  fish_questStarted: 0
-  fish_questEnded: 1
-  fish_willHelp: 0
-  fish_killed: 0
+  dungeon_state: 0
+  forest_state: 0
+  fisher_state: 0
+  venardIntro: 0
   venardRemorse: 0
-  venardKilled: 0
   venardEncounterEnded: 0
-  ponterQuestStarted: 1
-  ponterQuestEnded: 0
-  ponterInfoObtained: 0
-  ponterInfoFromForgan: 0
+  ponter_state: 0
   askSellerAboutJewelBlade: 0
   learnedAboutHellsGarden: 0
   fireFixing: 0
-  raggenfall: 0
-  castle: 0
-  mayhemIsland: 0
-  blossomGarden: 0
   roadtorag_instructions: 1
   mayhem_state: 0
   gardenEntrancePlayed: 1
@@ -11852,12 +11823,22 @@ MonoBehaviour:
   appleTaken: 0
   blossomDarkness: 0
   disableTrees: 0
-  ponterCaptured: 0
   lavaEntryCutscenePlayed: 0
   ahorgis_state: 10
+  killedGaren: 0
   raggenfall_state: 5
   VolsenFell: 0
-  deserter_state: 0
+  deserter_state: 5
+  hellsGarden_state: 0
+  sparedGaren: 0
+  destroyedWall: 0
+  tookKid: 0
+  kidIntro: 0
+  forganDead: 0
+  endingReached: 0
+  fisherSonSaved: 0
+  posX: 0
+  posY: 0
 --- !u!4 &1535691706
 Transform:
   m_ObjectHideFlags: 0
@@ -12001,6 +11982,7 @@ MonoBehaviour:
   dexterity: 0
   vitality: 0
   defense: 0
+  money: 0
 --- !u!4 &1594027746
 Transform:
   m_ObjectHideFlags: 0
@@ -18898,6 +18880,7 @@ MonoBehaviour:
   openChestSprite: {fileID: 6236188448175338801, guid: a9f90a908b4cb04428bf8b568985a252, type: 3}
   item: Stat Up
   amount: 1
+  money: 0
   equipment: 
   type: Item
   stats: 000000000000
@@ -19984,6 +19967,7 @@ MonoBehaviour:
   tilemap: {fileID: 0}
   showSpeed: 0.01
   tilemapType: 0
+  startVisible: 0
 --- !u!95 &2055731613
 Animator:
   serializedVersion: 7

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -33,5 +32,6 @@ public class PentagramFlower : MonoBehaviour
         moveFlower.Play();
         yield return blackoutManager.currentCoroutine = StartCoroutine(blackoutManager.Fade(true));
         initInteraction.enabled = false;
+        WorldState.Instance.vaseMoved = true;
     }
 }

@@ -11,6 +11,7 @@ public class Button : MonoBehaviour
     void Start()
     {
         playerDetection.allowIcon = false;
+        if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.SecretPathOpened) pressed = true;
     }
 
     void Update()
