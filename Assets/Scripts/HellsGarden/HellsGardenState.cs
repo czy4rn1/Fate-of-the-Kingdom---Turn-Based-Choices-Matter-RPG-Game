@@ -32,6 +32,7 @@ public class HellsGardenState : MonoBehaviour
         {
             secretPathObject.SetActive(true);
             cameraController.followPlayer = false;
+            WorldState.Instance.hellsGarden_state = (byte)WorldState.HellsGarden.Started;
             StartCoroutine(Intro());
         }
         else if (WorldState.Instance.hellsGarden_state == (byte)WorldState.HellsGarden.SecretPath) Destroy(secretPathObject);

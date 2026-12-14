@@ -160,6 +160,7 @@ public class WorldState : MonoBehaviour
     public enum HellsGarden : byte
     {
         NotStarted = 0,
+        Started = 5,
         Standard = 10,
         SecretPath = 20,
         Excalibur = 30
