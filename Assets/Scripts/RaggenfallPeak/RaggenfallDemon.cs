@@ -39,8 +39,17 @@ public class RaggenfallDemon : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         if (sr != null) backSprite = sr.sprite;
         initInteraction = GetComponent<InitInteraction>();
+        StartCoroutine(Disable());
+    }
+
+    IEnumerator Disable()
+    {
+        if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.DemonMoon) {
+            GetComponent<Portal>().visible = false;
+        }
         WorldState.Instance.currentLevel = "RaggenfallPeak";
         blackoutManager.currentCoroutine = StartCoroutine(blackoutManager.Fade(true));
+        while (blackoutManager.currentCoroutine != null) yield return null;
         if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.DemonMoon) gameObject.SetActive(false);
     }
 

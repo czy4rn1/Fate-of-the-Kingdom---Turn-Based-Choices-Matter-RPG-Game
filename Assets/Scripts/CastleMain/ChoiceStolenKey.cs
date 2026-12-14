@@ -117,6 +117,7 @@ public class ChoiceStolenKey : MonoBehaviour
             dialogueManager.timelineDirector = cutscenes[0];
             cutscenes[0].Play();
             while(cutscenes[0].gameObject.activeInHierarchy) yield return null;
+            player.isControllable = false;
             dialogueManager.ShowDialogue("Obtained x2 of Stat Boost!", true, 0, true, CloseDialogue);
             PlayerData.Instance.AddItem("Stat Boost", 2);
         }
