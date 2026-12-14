@@ -43,7 +43,8 @@ public class SaveSystem
             appleTaken = w.appleTaken, blossomDarkness = w.blossomDarkness, disableTrees = w.disableTrees, lavaEntryCutscenePlayed = w.lavaEntryCutscenePlayed,
             dungeon_state = w.dungeon_state, forest_state = w.forest_state, fisher_state = w.fisher_state, ponter_state = w.ponter_state, mayhem_state = w.mayhem_state, ahorgis_state = w.ahorgis_state, raggenfall_state = w.raggenfall_state,
             hellsGarden_state = w.hellsGarden_state, sparedGaren = w.sparedGaren, destroyedWall = w.destroyedWall, tookKid = w.tookKid, kidIntro = w.kidIntro, forganDead = w.forganDead, endingReached = w.endingReached, fisherSonSaved = w.fisherSonSaved,
-            killedGaren = w.killedGaren, deserter_state = w.deserter_state, openChests = new List<string>(w.OpenChestIds)
+            killedGaren = w.killedGaren, deserter_state = w.deserter_state, openChests = new List<string>(w.OpenChestIds),
+            posX = w.posX, posY = w.posY
         };
     }
 
@@ -81,6 +82,7 @@ public class SaveSystem
             if(!Application.CanStreamedLevelBeLoaded(level)) return false;
             Apply(file);          
             SceneManager.LoadScene(level);
+            if (WorldState.Instance != null) WorldState.Instance.RestorePosition();
             sw.Stop();
             Debug.Log($"Load time: {sw.Elapsed.TotalMilliseconds:F1} ms");
             return true;
@@ -109,7 +111,7 @@ public class SaveSystem
         w.dungeon_state = s.dungeon_state; w.forest_state = s.forest_state; w.fisher_state = s.fisher_state; w.ponter_state = s.ponter_state; w.mayhem_state = s.mayhem_state; w.ahorgis_state = s.ahorgis_state;
         w.raggenfall_state = s.raggenfall_state; w.deserter_state = s.deserter_state; w.killedGaren = s.killedGaren;
         w.hellsGarden_state = s.hellsGarden_state; w.sparedGaren = s.sparedGaren; w.destroyedWall = s.destroyedWall; w.tookKid = s.tookKid; w.kidIntro = s.kidIntro; w.forganDead = s.forganDead; w.endingReached = s.endingReached;
-        w.fisherSonSaved = s.fisherSonSaved;
+        w.fisherSonSaved = s.fisherSonSaved; w.posX = s.posX; w.posY = s.posY;
         w.RestoreChests(s.openChests);
 
         var p = PlayerData.Instance;

@@ -73,4 +73,9 @@ public class PlayerData : MonoBehaviour
     {
         equipment.Add(new Equipment(name, type, stats));
     }
+
+    public static void ClearInstance()
+    {
+        Instance = null;
+    }
 }

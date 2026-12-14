@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Ending : MonoBehaviour
 {
@@ -24,7 +25,7 @@ public class Ending : MonoBehaviour
         if (WorldState.Instance.dungeon_state <= (byte)WorldState.Dungeon.IntroNotPlayed) currentLine[0] = "!<NAME>! never met Kilmor.";
         else if (WorldState.Instance.dungeon_state > (byte)WorldState.Dungeon.QuestStarted && WorldState.Instance.dungeon_state < (byte)WorldState.Dungeon.QuestEnded) currentLine[0] = "!<NAME>! never managed to save Kilmor's children.";
         else if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.Attacked) currentLine[0] = "Kilmor died by the hands of !<NAME>! in the Magnus' castle.";
-        else if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.Ignored) currentLine[0] = "!<NAME>! never helped Kilmor. Kilmor left the dungeon I died alone on an island far away...";
+        else if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.Ignored) currentLine[0] = "!<NAME>! never helped Kilmor. Kilmor left the dungeon and died alone on an island far away...";
         else if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.Saved) currentLine[0] = "Kilmor helped !<NAME>! during his invasion of the Magnus' castle, and lived a long, happy life with his children.";
         else if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.Dead) currentLine[0] = "Kilmor was killed during !<NAME>!'s failed attempt at saving Kilmor's children.";
      
@@ -64,7 +65,7 @@ public class Ending : MonoBehaviour
 
         if (WorldState.Instance.forest_state == (byte)WorldState.Forest.NotStarted || WorldState.Instance.forest_state == (byte)WorldState.Forest.LostGem) {
             if (!WorldState.Instance.venardRemorse) currentLine[0] = "!<NAME>! slew the golem family during his raid on Magnus' castle.";
-            else currentLine[0] = "Venard defeated the golem family, during !<NAME>!'s raid on Magnus' castle.";
+            else currentLine[0] = "The golem family was defeated by Venard, during !<NAME>!'s raid on Magnus' castle.";
         }
         else if (WorldState.Instance.forest_state == (byte)WorldState.Forest.PickedGem) currentLine[0] = "Embarassed by losing the very important gem, the golem family decided to run away to a different country.";
 
@@ -90,9 +91,10 @@ public class Ending : MonoBehaviour
         Destroy(characters[4].gameObject);
 
         if (WorldState.Instance.deserter_state <= (byte)WorldState.Deserter.NotStarted) currentLine[0] = "!<NAME>! never met the deserter of Magnus' army.";
-        else if (WorldState.Instance.deserter_state == (byte)WorldState.Deserter.KilledDeserter) currentLine[0] = "!<NAME>! killed the deserter shortly after meeting him.";
-        else if (WorldState.Instance.deserter_state == (byte)WorldState.Deserter.JoinedDeserter) currentLine[0] = "Viktor helped !<NAME>! in defeating Magnus, and continued traveling around the world.";
-
+        else {
+            if (WorldState.Instance.deserter_state >= (byte)WorldState.Deserter.KilledDeserter) currentLine[0] = "!<NAME>! killed the deserter shortly after meeting him.";
+            else if (WorldState.Instance.deserter_state == (byte)WorldState.Deserter.JoinedDeserter) currentLine[0] = "Viktor helped !<NAME>! in defeating Magnus, and continued traveling around the world.";
+        }
         characters[5].gameObject.SetActive(true);
         yield return StartCoroutine(dialoguePlayer.PlayDialogue(currentLine));
         characters[5].visible = false;
@@ -134,7 +136,7 @@ public class Ending : MonoBehaviour
             if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.Moon) currentLine[0] = "The demon handed !<NAME>! the seal and continued observing the Moon.";
             else if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.DemonMoon) currentLine[0] = "The demon died after !<NAME>! activated the seal inside him, taking Magnus with him to the afterlife.";
             else if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.PosessedMoon) currentLine[0] = "The demon posessed !<NAME>! and forced him to activate the seal to destroy Magnus. The demon took over Magnus and began his reign of terror.";
-            else if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.JewelBlade) currentLine[0] = "The demon helped !<NAME>! reach the Hell's Garden, and continued observing the Moon.";
+            else currentLine[0] = "The demon helped !<NAME>! reach the Hell's Garden, and continued observing the Moon.";
 
         }
 
@@ -188,7 +190,7 @@ public class Ending : MonoBehaviour
 
         if (WorldState.Instance.ponter_state == (byte)WorldState.Ponter.Raggenfall)
         {
-            if (WorldState.Instance.raggenfall_state != (byte)WorldState.Raggenfall.JewelBlade)
+            if (WorldState.Instance.raggenfall_state < (byte)WorldState.Raggenfall.JewelBlade)
             {
                 if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.Moon) currentLine[0] = "Ponter witnessed his best friend sacrifice himself for the planet's safety. Ponter became the king of the Kingdom.";
                 else if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.DemonMoon) currentLine[0] = "Ponter and !<NAME>! used the demon from Raggenfall to destroy Magnus. Ponter became the king of the Kingdom.";
@@ -206,7 +208,7 @@ public class Ending : MonoBehaviour
                 if (WorldState.Instance.deserter_state == (byte)WorldState.Deserter.KilledDeserter) currentLine[0] = "Ponter and !<NAME>! managed to perform an exorcism on Magnus to defeat him. Ponter became the new king of the Kingdom and began rebuilding Volsen.";
                 else if (WorldState.Instance.deserter_state == (byte)WorldState.Deserter.JoinedDeserter) currentLine[0] = "Ponter and !<NAME>! with the help of Viktor managed to defeat Magnus once and for all. Ponter became the new king of the Kingdom and began rebuilding Volsen.";
             }
-            else currentLine[0] = "Ponter and !<NAME>! were defeated by Magnus. His reign of terror continued until he burned the planet and transcended to another dimension.";
+            else currentLine[0] = "Ponter was defeated by Magnus. Magnus crushed his soul, leaving him trapped in purgatory.";
         }
         else if (WorldState.Instance.ponter_state == (byte)WorldState.Ponter.MayhemIsland)
         {
@@ -231,7 +233,7 @@ public class Ending : MonoBehaviour
 
         if (WorldState.Instance.ponter_state == (byte)WorldState.Ponter.Raggenfall)
         {
-            if (WorldState.Instance.raggenfall_state != (byte)WorldState.Raggenfall.JewelBlade)
+            if (WorldState.Instance.raggenfall_state < (byte)WorldState.Raggenfall.JewelBlade)
             {
                 if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.Moon) currentLine[0] = "!<NAME>! sacrificed his life to save his planet.";
                 else if (WorldState.Instance.raggenfall_state == (byte)WorldState.Raggenfall.DemonMoon) currentLine[0] = "!<NAME>! used his immense power to force the Raggenfall demon to activate the seal inside him and destroy Magnus.";
@@ -249,7 +251,7 @@ public class Ending : MonoBehaviour
                 if (WorldState.Instance.deserter_state == (byte)WorldState.Deserter.KilledDeserter) currentLine[0] = "!<NAME>! managed to perform an exorcism on Magnus to defeat him. After the raid on Magnus' castle he decided to leave the country.";
                 else if (WorldState.Instance.deserter_state == (byte)WorldState.Deserter.JoinedDeserter) currentLine[0] = "!<NAME>! and Ponter with the help of Viktor managed to defeat Magnus once and for all. !<NAME>! became Ponter's right hand.";
             }
-            else currentLine[0] = "!<NAME>! and Ponter were defeated by Magnus. His reign of terror continued until he burned the planet and transcended to another dimension.";
+            else currentLine[0] = "!<NAME>! was defeated by Magnus. Magnus placed him in hell to burn for eternity.";
         }
         else if (WorldState.Instance.ponter_state == (byte)WorldState.Ponter.MayhemIsland)
         {
@@ -279,6 +281,6 @@ public class Ending : MonoBehaviour
         theEnd[2].SetActive(true);
         yield return StartCoroutine(waitTimer.Wait(10f));
         yield return blackoutManager.currentCoroutine = StartCoroutine(blackoutManager.Fade(false));
-        Application.Quit();
+        SceneManager.LoadScene("TitleScreen");
     }
 }

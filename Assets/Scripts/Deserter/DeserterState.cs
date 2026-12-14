@@ -23,6 +23,7 @@ public class DeserterState : MonoBehaviour
             ponter.flipX = true; 
             deserter.transform.position = new Vector2(5.67f, -0.27f);
             deserter.flipX = true;
+            WorldState.Instance.deserter_state = (byte)WorldState.Deserter.MetDeserter;
             StartCoroutine(Intro());
         }
         else

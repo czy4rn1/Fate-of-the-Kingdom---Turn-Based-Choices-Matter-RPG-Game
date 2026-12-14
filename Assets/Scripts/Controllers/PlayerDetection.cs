@@ -1,4 +1,3 @@
-using Unity.Multiplayer.Center.Common.Analytics;
 using UnityEngine;
 
 public class PlayerDetection : MonoBehaviour
@@ -9,7 +8,10 @@ public class PlayerDetection : MonoBehaviour
     public Player player;
     void Start()
     {
-        if(interactIcon != null) interactIcon.SetActive(false);
+        if(interactIcon != null) {
+            interactIcon.GetComponent<SpriteRenderer>().sortingOrder = 99;
+            interactIcon.SetActive(false);
+        }
     }
 
     void Update()

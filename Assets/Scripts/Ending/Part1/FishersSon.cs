@@ -72,12 +72,13 @@ public class FishersSon : MonoBehaviour
     {
         yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {"!<NAME>!: You're a lost cause! Get ready to fight!"}));
         combat.enemies = enemies;
+        combat.disableEscape = true;
         yield return StartCoroutine(combat.StartBattle());
         while (!player.isControllable) yield return null;
         player.isControllable = false;
         yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {"!<NAME>!: The throne room is right up ahead!"}));
-        player.isControllable = true;
         if (!WorldState.Instance.ponterDead && !WorldState.Instance.ponterCaptured) yield return StartCoroutine(ponter.MoveForDialogue(true, false));
+        player.isControllable = true;
         Destroy(gameObject);
     }
 

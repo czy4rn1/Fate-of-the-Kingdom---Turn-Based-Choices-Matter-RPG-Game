@@ -23,6 +23,7 @@ public class AhorgisState : MonoBehaviour
         if (WorldState.Instance.ahorgis_state == (byte)WorldState.Ahorgis.NotStarted)
         {
             StartCoroutine(Entrance());
+            WorldState.Instance.ahorgis_state = (byte)WorldState.Ahorgis.Started;
         }
         if (WorldState.Instance.ahorgis_state >= (byte)WorldState.Ahorgis.BridgeOpened)
         {

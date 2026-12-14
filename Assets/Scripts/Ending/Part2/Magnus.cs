@@ -59,10 +59,12 @@ public class Magnus : MonoBehaviour
                 yield return StartCoroutine(dialoguePlayer.PlayDialogue(venardPostGolems[4..]));
                 combat.enemies[0] = venard;
                 combat.disableEscape = true;
+                combat.targetCursorOffset = 0f;
                 StartCoroutine(combat.StartBattle());
                 while (!player.isControllable) yield return null;
                 player.isControllable = false;
                 cameraController.followPlayer = false;
+                combat.targetCursorOffset = -1f;
                 player.GetComponent<SpriteRenderer>().flipX = false;
             }
             else
@@ -86,11 +88,13 @@ public class Magnus : MonoBehaviour
                 yield return StartCoroutine(dialoguePlayer.PlayDialogue(venardBad[4..]));
                 combat.enemies[0] = venard;
                 combat.disableEscape = true;
+                combat.targetCursorOffset = 0f;
                 StartCoroutine(combat.StartBattle());
                 while (!player.isControllable) yield return null;
                 cameraController.followPlayer = false;
                 player.isControllable = false;
                 player.GetComponent<SpriteRenderer>().flipX = false;
+                combat.targetCursorOffset = -1f;
             }
             else
             {                

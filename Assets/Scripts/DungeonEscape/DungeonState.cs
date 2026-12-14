@@ -8,9 +8,10 @@ public class DungeonState : MonoBehaviour
     public CameraController cameraController;
     public PlayableDirector openingCutscene;
     public DialogueManager dialogueManager;
+    public GameObject menu;
     void Start()
     {
-        if (WorldState.Instance.currentLevel == "Beach" || WorldState.Instance.currentLevel == "KilmorQuest" || WorldState.Instance.currentLevel == "DungeonLava") {
+        if (WorldState.Instance.currentLevel == "Beach" || WorldState.Instance.currentLevel == "DungeonKilmorChildren" || WorldState.Instance.currentLevel == "DungeonLava") {
             Destroy(openingCutscene.gameObject);
             dialogueManager.timelineDirector = null;
             if (WorldState.Instance.currentLevel == "Beach") {
@@ -30,8 +31,8 @@ public class DungeonState : MonoBehaviour
         }
         else if (WorldState.Instance.currentLevel == "DungeonEscape")
         {
-            player.transform.position = new Vector2(9.86f, 12.85f);
-            cameraController.transform.position = new Vector3(9.86f, 12.85f, -10f);
+            player.transform.position = new Vector2(17.74f, 10.64f);
+            cameraController.transform.position = new Vector3(17.74f, 10.64f, -10f);
         }
         else {
             if (WorldState.Instance.dungeon_state == (byte)WorldState.Dungeon.LevelIntroNotPlayed) {
@@ -43,6 +44,16 @@ public class DungeonState : MonoBehaviour
         }
         WorldState.Instance.currentLevel = "DungeonEscape";        
         blackoutManager.currentCoroutine = StartCoroutine(blackoutManager.Fade(true));
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player")) menu.SetActive(false);
+    }
+
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player")) menu.SetActive(true);
     }
 
 }

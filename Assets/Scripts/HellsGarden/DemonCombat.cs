@@ -32,9 +32,11 @@ public class DemonCombat : MonoBehaviour
         yield return StartCoroutine(dialoguePlayer.PlayDialogue(lines));
         combat.disableEscape = true;
         combat.enemies[0] = demon;
+        combat.targetCursorOffset = 0f;
         StartCoroutine(combat.StartBattle());
         while (!player.isControllable) yield return null;
         player.isControllable = false;
+        combat.targetCursorOffset = -1f;
         if(x)ShowHideGaren(true);
         yield return StartCoroutine(dialoguePlayer.PlayDialogue(postFightLines[0..2]));
         if (x) yield return StartCoroutine(dialoguePlayer.PlayDialogue(postFightLines[2..]));

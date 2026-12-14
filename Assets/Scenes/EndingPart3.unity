@@ -890,7 +890,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 4, y: 10.558119, z: 4, w: -1.6053677}
+  m_margin: {x: 4, y: 10.558119, z: 4, w: -13.401558}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2112,7 +2112,7 @@ MonoBehaviour:
   blossomDarkness: 0
   disableTrees: 0
   lavaEntryCutscenePlayed: 0
-  ahorgis_state: 23
+  ahorgis_state: 25
   killedGaren: 0
   raggenfall_state: 0
   VolsenFell: 0
@@ -2125,6 +2125,8 @@ MonoBehaviour:
   forganDead: 0
   endingReached: 0
   fisherSonSaved: 0
+  posX: 0
+  posY: 0
 --- !u!4 &1090717724
 Transform:
   m_ObjectHideFlags: 0

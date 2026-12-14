@@ -136,15 +136,14 @@ public class RatKilmorDungeon : MonoBehaviour
 
     public IEnumerator PlayDialogueBetrayKilmor(string[] dialogueLines)
     {
-        yield return StartCoroutine(dialoguePlayer.PlayDialogue(dialogueLines, initInteraction.CloseInteraction));
-        player.isControllable = false;
+        yield return StartCoroutine(dialoguePlayer.PlayDialogue(dialogueLines));
         if (betrayCutscene != null)
         {
             dialogueManager.timelineDirector = betrayCutscene;
             betrayCutscene.Play();
-            while (betrayCutscene.state == PlayState.Playing) yield return null;
-            betrayCutscene = null;
+            while (betrayCutscene.gameObject.activeInHierarchy) yield return null;
             player.isControllable = true;
+            Destroy(gameObject);
         }
     }
 

@@ -640,7 +640,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 5ba5151a6efe46640a420f18bc997149, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 5ba5151a6efe46640a420f18bc997149, type: 3}
       propertyPath: m_SortingLayerID
@@ -730,7 +730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 5ba5151a6efe46640a420f18bc997149, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 5ba5151a6efe46640a420f18bc997149, type: 3}
       propertyPath: m_SortingLayerID
@@ -985,7 +985,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 5ba5151a6efe46640a420f18bc997149, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 5ba5151a6efe46640a420f18bc997149, type: 3}
       propertyPath: m_SortingLayerID
@@ -2390,11 +2390,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_SortingOrder
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_SortingLayerID
-      value: -179494401
+      value: -1072056499
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_LocalScale.x
@@ -2572,11 +2576,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_SortingOrder
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_SortingLayerID
-      value: -179494401
+      value: -1072056499
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_LocalScale.x
@@ -5290,11 +5298,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_SortingOrder
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_SortingLayerID
-      value: -179494401
+      value: -1072056499
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_LocalScale.x
@@ -9574,6 +9586,8 @@ MonoBehaviour:
   forganDead: 0
   endingReached: 0
   fisherSonSaved: 0
+  posX: 0
+  posY: 0
 --- !u!4 &1966000553
 Transform:
   m_ObjectHideFlags: 0
@@ -11020,11 +11034,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
+      propertyPath: m_SortingOrder
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_SortingLayerID
-      value: -179494401
+      value: -1072056499
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: a5fa4a11378048842847fcb43c4af271, type: 3}
       propertyPath: m_LocalScale.x

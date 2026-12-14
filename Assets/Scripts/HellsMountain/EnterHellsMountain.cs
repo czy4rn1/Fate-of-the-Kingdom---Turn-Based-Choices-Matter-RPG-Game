@@ -138,10 +138,12 @@ public class EnterHellsMountain : MonoBehaviour
         combat.disableEscape = true;
         yield return StartCoroutine(dialoguePlayer.PlayDialogue(combatLines));
         combat.enemies[0] = garen;
+        combat.targetCursorOffset = 0f;
         StartCoroutine(combat.StartBattle());
         while (!player.isControllable) yield return null;
         player.isControllable = false;
         garen.transform.position = new Vector2(garenPos[0], garenPos[1]);
+        combat.targetCursorOffset = -1f;
         FlipCharacters();
         yield return StartCoroutine(waitTimer.Wait(2f));
         dialoguePlayer.PlayCommand("Garen: You beat me... Just finish me...\n1. End his life\n2. Spare him", 2, CombatChoice);

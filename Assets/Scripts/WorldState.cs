@@ -119,6 +119,7 @@ public class WorldState : MonoBehaviour
     public enum Ahorgis : byte
     {
         NotStarted = 0,
+        Started = 5,
         BridgeOpened = 10,
         ChoiceMade = 20,
         Trident = 21,
@@ -134,9 +135,9 @@ public class WorldState : MonoBehaviour
         NotStarted = 0,
         ChoiceMade = 10,
         Moon = 11,
-        JewelBlade = 12,
-        PosessedMoon = 13,
-        DemonMoon = 14,
+        PosessedMoon = 12,
+        DemonMoon = 13,
+        JewelBlade = 14,
         InfoFromKid = 15,
         EnteredMountain = 16
     }
@@ -175,7 +176,10 @@ public class WorldState : MonoBehaviour
 
     public bool fisherSonSaved = false;
 
+    public float posX, posY;
 
+    bool posWaiting;
+    int frame;
     
 
     void Awake()
@@ -198,6 +202,17 @@ public class WorldState : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.F7)) SaveSystem.Load();
+        if (posWaiting && Time.frameCount > frame + 1)
+        {
+            var p = GameObject.Find("Player");
+            if (p != null)
+            {
+                p.transform.position = new Vector2(posX, posY);
+                posWaiting = false;
+                var c = GameObject.Find("Main Camera");
+                if (c != null) c.transform.position = new Vector3(posX, posY, -10f);
+            }
+        }
     }
 
     public void MarkChestOpen(string chest_id)
@@ -214,5 +229,16 @@ public class WorldState : MonoBehaviour
     {
         openChests.Clear();
         if (ids != null) foreach(string id in ids) openChests.Add(id);
+    }
+
+    public void RestorePosition()
+    {
+        posWaiting = true;
+        frame = Time.frameCount; 
+    }
+
+    public static void ClearInstance()
+    {
+        Instance = null;
     }
 }

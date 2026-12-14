@@ -36,6 +36,7 @@ public class GoEnd : MonoBehaviour
     }
     IEnumerator Begin()
     {
+        if (WorldState.Instance.dungeon_state < (byte)WorldState.Dungeon.QuestEnded) WorldState.Instance.dungeon_state = (byte)WorldState.Dungeon.Ignored;
         yield return StartCoroutine(sceneLoader.LoadArea());
     }
 

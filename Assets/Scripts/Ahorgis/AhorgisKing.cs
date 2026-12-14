@@ -46,7 +46,6 @@ public class AhorgisKing : MonoBehaviour
     {
         if (command == 0)
         {
-            WorldState.Instance.ahorgis_state = (byte)WorldState.Ahorgis.Trident;
             StartCoroutine(StrCheck());          
         }
         else if (command == 1)
@@ -146,10 +145,12 @@ public class AhorgisKing : MonoBehaviour
             initInteraction.player.GetComponent<SpriteRenderer>().flipX = false;
             transform.position = ogPos;
             tridentFire.SetActive(false);
+
             yield return StartCoroutine(dialoguePlayer.PlayDialogue(strSucess));
             trident.gameObject.SetActive(false);
             yield return StartCoroutine(EndInteraction());
         }
+        WorldState.Instance.ahorgis_state = (byte)WorldState.Ahorgis.Trident;
         tridentFire.SetActive(false);
     }
 

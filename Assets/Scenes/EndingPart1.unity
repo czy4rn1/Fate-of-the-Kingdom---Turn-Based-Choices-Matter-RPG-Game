@@ -1011,7 +1011,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 1
-  stats: 14001400
+  stats: 0c000c00
   dmg: 0
   stop: 0
   enemyName: Kids
@@ -3723,7 +3723,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 1
-  stats: 14001400
+  stats: 0a000a00
   dmg: 0
   stop: 0
   enemyName: Guard
@@ -13676,7 +13676,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 1
-      m_TileSpriteIndex: 17
+      m_TileSpriteIndex: 1
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -13692,7 +13692,7 @@ Tilemap:
       - {fileID: 7472606250025977695, guid: b9768345165d14445a1d8bf61e402f2d, type: 3}
       - {fileID: -8620789011913242613, guid: b9768345165d14445a1d8bf61e402f2d, type: 3}
       m_AnimationSpeed: 2
-      m_AnimationTimeOffset: 48.380703
+      m_AnimationTimeOffset: 0.3138423
       m_Flags: 0
   m_TileAssetArray:
   - serializedVersion: 2
@@ -13754,7 +13754,7 @@ Tilemap:
     m_RefCount: 0
     m_Data: {fileID: 3581663137755738145, guid: 17a5122a9b05dbf4bb4cb0e0c318d5b5, type: 3}
   - serializedVersion: 2
-    m_RefCount: 0
+    m_RefCount: 1
     m_Data: {fileID: 8404629032946359487, guid: b9768345165d14445a1d8bf61e402f2d, type: 3}
   - serializedVersion: 2
     m_RefCount: 0
@@ -13802,7 +13802,7 @@ Tilemap:
     m_RefCount: 0
     m_Data: {fileID: 7472606250025977695, guid: b9768345165d14445a1d8bf61e402f2d, type: 3}
   - serializedVersion: 2
-    m_RefCount: 1
+    m_RefCount: 0
     m_Data: {fileID: -3945480283909424540, guid: b9768345165d14445a1d8bf61e402f2d, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
@@ -15612,7 +15612,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 1
-  stats: 1e001e00
+  stats: 0f000f00
   dmg: 0
   stop: 0
   enemyName: Fisher's Son
@@ -20914,7 +20914,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 1
-  stats: 32003200
+  stats: 19001900
   dmg: 0
   stop: 0
   enemyName: Kilmor
@@ -22091,7 +22091,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 1
-  stats: 14001400
+  stats: 0a000a00
   dmg: 0
   stop: 0
   enemyName: Guard
@@ -22369,6 +22369,8 @@ MonoBehaviour:
   forganDead: 0
   endingReached: 0
   fisherSonSaved: 0
+  posX: 0
+  posY: 0
 --- !u!4 &2094705409
 Transform:
   m_ObjectHideFlags: 0

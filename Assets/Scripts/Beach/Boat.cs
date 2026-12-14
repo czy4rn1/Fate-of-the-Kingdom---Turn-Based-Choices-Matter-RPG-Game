@@ -15,6 +15,7 @@ public class Boat : MonoBehaviour
     public GameObject fisherman;
     public PlayableDirector moveCamera;
     public SceneLoader sceneLoader;
+    byte type = 0;
     void Start()
     {
         if (WorldState.Instance.currentLevel == "Volsen")
@@ -30,38 +31,66 @@ public class Boat : MonoBehaviour
         {
             if (WorldState.Instance.currentLevel == "Beach")
             {
-                if (WorldState.Instance.fisher_state >= (byte)WorldState.Fisher.questEnded)
+                if(WorldState.Instance.ahorgis_state == (byte)WorldState.Ahorgis.Flood)
                 {
-                    StartCoroutine(LoadTransition());
+                    sceneLoader.sceneName = "MayhemIsland";
+                    StartCoroutine(sceneLoader.LoadArea());
                 }
                 else {
-                    StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {"There's a boat here. It might be useful."}, initInteraction.CloseInteraction));
+                    if (WorldState.Instance.fisher_state >= (byte)WorldState.Fisher.questEnded)
+                    {
+                        StartCoroutine(LoadTransition());
+                    }
+                    else {
+                        StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {"There's a boat here. It might be useful."}, initInteraction.CloseInteraction));
+                    }
                 }
             }
             else if (WorldState.Instance.currentLevel == "Volsen")
             {
                 if (WorldState.Instance.ponter_state == (byte)WorldState.Ponter.MayhemIsland && WorldState.Instance.fisher_state == (byte)WorldState.Fisher.willHelp)
                 {
+                    type = 0;
                     dialoguePlayer.PlayCommand("Fisherman: Where to, my friend?\n1. Go to Mayhem Island\n2. Go to the Beach\n3. Leave", 3, OnChosenCommand);
                 }
                 else StartCoroutine(LoadTransition());
             }
-            else if (WorldState.Instance.currentLevel == "MayhemIsland") StartCoroutine(sceneLoader.LoadArea());
+            else if (WorldState.Instance.currentLevel == "MayhemIsland") {
+                type = 1;
+                dialoguePlayer.PlayCommand("Fisherman: Where to, my friend?\n1. Towards Volsen\n2. Go to the Beach\n3. Leave", 3, OnChosenCommand);
+            }
         }
     }
 
     void OnChosenCommand(int command)
     {
-        if (command == 0)
-        {
-            if (WorldState.Instance.mayhem_state <= (byte)WorldState.Mayhem.NotEntered)
+        if (type == 0) {
+            if (command == 0)
             {
-                StartCoroutine(MayhemIsland());
+                if (WorldState.Instance.mayhem_state <= (byte)WorldState.Mayhem.NotEntered)
+                {
+                    StartCoroutine(MayhemIsland());
+                }
+                else StartCoroutine(sceneLoader.LoadArea());
             }
-            else StartCoroutine(sceneLoader.LoadArea());
+            else if (command == 1) StartCoroutine(LoadTransition());
+            else initInteraction.CloseInteraction(command);
         }
-        else if (command == 1) StartCoroutine(LoadTransition());
-        else initInteraction.CloseInteraction(command);
+        else if (type == 1)
+        {
+            if (command == 0)
+            {
+                sceneLoader.sceneName = "Volsen";
+                StartCoroutine(sceneLoader.LoadArea());
+            }
+            else if (command == 1)
+            {
+                sceneLoader.sceneName = "Beach";
+                StartCoroutine(sceneLoader.LoadArea());
+            }
+            else initInteraction.CloseInteraction(command);
+        }
+        type = 0;
     }
 
     IEnumerator LoadTransition()

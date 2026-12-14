@@ -1218,6 +1218,8 @@ MonoBehaviour:
   forganDead: 0
   endingReached: 0
   fisherSonSaved: 0
+  posX: 0
+  posY: 0
 --- !u!4 &116229686
 Transform:
   m_ObjectHideFlags: 0
@@ -5514,6 +5516,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: pipe-platform
       objectReference: {fileID: 0}
+    - target: {fileID: -2253911629886400664, guid: ffead262d45584f4ab00c6674c0220e9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: ffead262d45584f4ab00c6674c0220e9, type: 3}
       propertyPath: m_SortingLayer
       value: 1
@@ -8157,7 +8163,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &653058903
 Transform:
   m_ObjectHideFlags: 0
@@ -78899,12 +78905,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chest
   chest_id: mayhem_chest4
   openChestSprite: {fileID: 6236188448175338801, guid: a9f90a908b4cb04428bf8b568985a252, type: 3}
-  item: Stat Up
+  item: NULL
   amount: 1
   money: 0
-  equipment: 
-  type: Item
-  stats: 000000000000
+  equipment: Magic Armor
+  type: Armor
+  stats: 000a1e00
   dialoguePlayer: {fileID: 1271016236}
   possibleItems:
   - DEX Up

@@ -24,7 +24,7 @@ public class CastleForestState : MonoBehaviour
 
     void CheckIfEndgame()
     {
-        if (WorldState.Instance.raggenfall_state >= (byte)WorldState.Raggenfall.ChoiceMade && WorldState.Instance.raggenfall_state < (byte)WorldState.Raggenfall.InfoFromKid) WorldState.Instance.endingReached = true;
+        if (WorldState.Instance.raggenfall_state >= (byte)WorldState.Raggenfall.ChoiceMade && WorldState.Instance.raggenfall_state < (byte)WorldState.Raggenfall.JewelBlade) WorldState.Instance.endingReached = true;
         if (WorldState.Instance.ahorgis_state >= (byte)WorldState.Ahorgis.ChoiceMade) WorldState.Instance.endingReached = true;
         if (WorldState.Instance.hellsGarden_state == (byte)WorldState.HellsGarden.Excalibur) WorldState.Instance.endingReached = true;
         if (WorldState.Instance.deserter_state >= (byte)WorldState.Deserter.ChoiceMade) WorldState.Instance.endingReached = true;

@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class Paths : MonoBehaviour
@@ -8,7 +7,7 @@ public class Paths : MonoBehaviour
 
     void Start()
     {
-        if (WorldState.Instance.raggenfall_state >= (byte)WorldState.Raggenfall.ChoiceMade && WorldState.Instance.raggenfall_state < (byte)WorldState.Raggenfall.InfoFromKid) DestroyAllBut(0);
+        if (WorldState.Instance.raggenfall_state >= (byte)WorldState.Raggenfall.ChoiceMade && WorldState.Instance.raggenfall_state < (byte)WorldState.Raggenfall.JewelBlade) DestroyAllBut(0);
         else if (WorldState.Instance.ahorgis_state >= (byte)WorldState.Ahorgis.ChoiceMade) DestroyAllBut(3);
         else if (WorldState.Instance.hellsGarden_state == (byte)WorldState.HellsGarden.Excalibur) DestroyAllBut(2);
         else if (WorldState.Instance.deserter_state >= (byte)WorldState.Deserter.ChoiceMade) DestroyAllBut(1);

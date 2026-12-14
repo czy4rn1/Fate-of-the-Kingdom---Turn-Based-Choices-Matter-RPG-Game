@@ -239,7 +239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 0
-  stats: 1e001e00
+  stats: 0f000f00
   dmg: 0
   stop: 0
   enemyName: Dad Golem
@@ -2509,10 +2509,10 @@ MonoBehaviour:
   ponterCaptured: 0
   posessedColor: {r: 0, g: 0, b: 0, a: 0}
   dungeon_state: 31
-  forest_state: 12
+  forest_state: 10
   fisher_state: 21
   venardIntro: 0
-  venardRemorse: 1
+  venardRemorse: 0
   venardEncounterEnded: 0
   ponter_state: 44
   askSellerAboutJewelBlade: 0
@@ -2531,8 +2531,8 @@ MonoBehaviour:
   playerEnslaved: 0
   gardenerStandard: 0
   appleCutscenePlayed: 0
-  appleTaken: 0
-  blossomDarkness: 1
+  appleTaken: 1
+  blossomDarkness: 0
   disableTrees: 0
   lavaEntryCutscenePlayed: 0
   ahorgis_state: 0
@@ -2548,6 +2548,8 @@ MonoBehaviour:
   forganDead: 0
   endingReached: 0
   fisherSonSaved: 1
+  posX: 0
+  posY: 0
 --- !u!4 &387248640
 Transform:
   m_ObjectHideFlags: 0
@@ -2749,7 +2751,7 @@ MonoBehaviour:
   hp: 6400640064006400
   disableEscape: 0
   infoText: {fileID: 1061577693}
-  targetCursorOffset: 0
+  targetCursorOffset: -1
   location:
   - -20
   - -20
@@ -9321,7 +9323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 1
-  stats: 3c003c00
+  stats: 1e001e00
   dmg: 0
   stop: 0
   enemyName: Magnus
@@ -11201,7 +11203,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 0
-  stats: 1e001e00
+  stats: 0a000a00
   dmg: 0
   stop: 0
   enemyName: Kid Golem
@@ -12984,7 +12986,7 @@ MonoBehaviour:
   combat: {fileID: 460468683}
   cameraShake: {fileID: 751190705}
   preFight:
-  - '!<NAME>!: You should way more than scared of us right now!'
+  - '!<NAME>!: You should be way more than scared of us right now!'
   - '!<NAME>!: We have the Excalibur! We have the power to destroy you!'
   - 'Magnus: Just having the blade means nothing if you don''t know how to use it!'
   - 'Magnus: Now die!'
@@ -16467,7 +16469,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   hasMagic: 1
-  stats: 32003200
+  stats: 14001400
   dmg: 0
   stop: 0
   enemyName: Venard

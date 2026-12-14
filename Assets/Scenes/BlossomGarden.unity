@@ -1446,7 +1446,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 4a44e23492d6a874991489287653210f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.99
+      value: 6.14
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 4a44e23492d6a874991489287653210f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4157,6 +4157,8 @@ MonoBehaviour:
   forganDead: 0
   endingReached: 0
   fisherSonSaved: 0
+  posX: 0
+  posY: 0
 --- !u!4 &116957991
 Transform:
   m_ObjectHideFlags: 0
@@ -4442,8 +4444,31 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: a057472e3177511449c05e704219b12b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1256459324}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -353956830445922371, guid: a057472e3177511449c05e704219b12b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 136667704}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: a057472e3177511449c05e704219b12b, type: 3}
+--- !u!1 &136667703 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -353956830445922371, guid: a057472e3177511449c05e704219b12b, type: 3}
+  m_PrefabInstance: {fileID: 136667702}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &136667704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136667703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a365274ed0919f4409bc486feb882ffa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SortOrder
+  sr: {fileID: 0}
+  offset: 0
+  isStatic: 1
 --- !u!1001 &136764605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59326,7 +59351,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 4a44e23492d6a874991489287653210f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.91
+      value: 6.12
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 4a44e23492d6a874991489287653210f, type: 3}
       propertyPath: m_LocalPosition.z

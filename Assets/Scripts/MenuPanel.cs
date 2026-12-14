@@ -88,6 +88,8 @@ public class MenuPanel : MonoBehaviour
             ChangeCursorPos(true);
         }
         else if (cursorPos + 1 == 4) {
+            WorldState.Instance.posX = player.transform.position.x;
+            WorldState.Instance.posY = player.transform.position.y;
             bool ok = SaveSystem.Save();
             if (coroutine != null) StopCoroutine(coroutine);
             coroutine = StartCoroutine(ShowInfo(ok ? "Game saved!" : "Save failed!"));

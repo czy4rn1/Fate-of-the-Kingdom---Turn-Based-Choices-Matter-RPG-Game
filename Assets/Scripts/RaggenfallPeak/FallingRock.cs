@@ -13,17 +13,18 @@ public class FallingRock : MonoBehaviour
     public float moveSpeed = 3f;
     Vector2 movement = new Vector2(0f, -1f);
     bool firstFall = true;
+    public BoxCollider2D[] colliders;
     
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         startPosition = rb.position;
+        
     }
 
     void OnEnable()
     {
-        GameObject tilemapToIgnore = GameObject.FindGameObjectWithTag("Pnacza");
-        Physics2D.IgnoreCollision(tilemapToIgnore.GetComponent<TilemapCollider2D>(), GetComponent<BoxCollider2D>());
+        foreach(var c in colliders) Physics2D.IgnoreCollision(c, GetComponent<BoxCollider2D>());
         if (!firstFall) ResetPosition();
         firstFall = false;
         if (coroutine != null) StopCoroutine(coroutine);
