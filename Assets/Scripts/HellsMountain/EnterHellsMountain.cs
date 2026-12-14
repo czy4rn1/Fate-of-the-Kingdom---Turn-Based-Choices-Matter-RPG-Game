@@ -103,6 +103,7 @@ public class EnterHellsMountain : MonoBehaviour
         yield return StartCoroutine(waitTimer.Wait(2f));
         PlayerData.Instance.money += 1000;
         WorldState.Instance.raggenfall_state = (byte)WorldState.Raggenfall.EnteredMountain;
+        WorldState.Instance.scaredGaren = true;
         yield return StartCoroutine(dialoguePlayer.PlayDialogue(new string[] {"Obtained 1000 of Money!"}, initInteraction.CloseInteraction));
     }
 

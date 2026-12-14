@@ -20,6 +20,7 @@ public class WorldDTO
     public byte dungeon_state, forest_state, fisher_state, ponter_state, mayhem_state, ahorgis_state, raggenfall_state, deserter_state, hellsGarden_state;
     public bool sparedGaren, destroyedWall, tookKid, kidIntro, forganDead, endingReached, fisherSonSaved;
     public float posX, posY;
+    public bool scaredGaren;
     public List<string> openChests = new List<string>();
 }
 

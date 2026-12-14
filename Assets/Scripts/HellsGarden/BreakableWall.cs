@@ -16,7 +16,7 @@ public class BreakableWall : MonoBehaviour
     void Start()
     {
         initInteraction = GetComponent<InitInteraction>();
-        if (WorldState.Instance.killedGaren || WorldState.Instance.sparedGaren) {
+        if (WorldState.Instance.killedGaren || WorldState.Instance.sparedGaren || WorldState.Instance.scaredGaren) {
             initInteraction.EnableInteraction(false);
             enabled = false;
         }
@@ -41,7 +41,7 @@ public class BreakableWall : MonoBehaviour
             intro = true;
             yield return StartCoroutine(dialoguePlayer.PlayDialogue(garenLines));
         }
-        if (!choiceMade) dialoguePlayer.PlayCommand($"Garen: Help me out with this.\n1. We should leave it alone\n2. [{PlayerData.Instance.strength}/{reqStr}] Alright", 2, OnChosenCommand);
+        if (!choiceMade) dialoguePlayer.PlayCommand($"Garen: Help me out with this.\n1. We should leave it alone\n2. [STR {PlayerData.Instance.strength}/{reqStr}] Alright", 2, OnChosenCommand);
 
 
     }

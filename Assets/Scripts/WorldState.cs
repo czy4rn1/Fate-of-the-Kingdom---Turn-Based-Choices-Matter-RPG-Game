@@ -169,6 +169,7 @@ public class WorldState : MonoBehaviour
     public bool destroyedWall = false;
     public bool tookKid = false; 
     public bool kidIntro = false; 
+    public bool scaredGaren = false;
 
     public bool forganDead = false;
 

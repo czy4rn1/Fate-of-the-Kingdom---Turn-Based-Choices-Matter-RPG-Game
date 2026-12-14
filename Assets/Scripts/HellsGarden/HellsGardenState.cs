@@ -22,7 +22,7 @@ public class HellsGardenState : MonoBehaviour
 
     void Start()
     {
-        garenPresent = !WorldState.Instance.killedGaren && !WorldState.Instance.sparedGaren;
+        garenPresent = !WorldState.Instance.killedGaren && !WorldState.Instance.sparedGaren && !WorldState.Instance.scaredGaren;
         if (!garenPresent) Destroy(garen);
         else
         {
